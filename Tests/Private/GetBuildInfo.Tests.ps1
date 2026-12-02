@@ -40,7 +40,7 @@ Describe "GetBuildInfo" {
         }
 
         It "Parses the build.psd1" {
-            Assert-MockCalled Import-Metadata -ModuleName ModuleBuilder -ParameterFilter {
+            Should -Invoke Import-Metadata -ModuleName ModuleBuilder -ParameterFilter {
                 (Convert-FolderSeparator $Path) -eq (Convert-FolderSeparator "TestDrive:\MyModule\Source\build.psd1")
             } -Scope Context
         }

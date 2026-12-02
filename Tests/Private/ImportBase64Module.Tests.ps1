@@ -1,8 +1,9 @@
 Describe "ImportBase64Module" {
     BeforeAll {
+        # Should -Invoke is the Should command, so a "Should:ModuleName" default would apply to
+        # every Should call in this file. The two Should -Invoke calls below pass -ModuleName instead.
         $PSDefaultParameterValues = @{
-            "Mock:ModuleName"              = "ModuleBuilder"
-            "Assert-MockCalled:ModuleName" = "ModuleBuilder"
+            "Mock:ModuleName" = "ModuleBuilder"
         }
 
         $Source = Convert-Path (Join-Path $PSScriptRoot ../Integration/Source1/Public/Set-Source.ps1)
@@ -20,7 +21,7 @@ Describe "ImportBase64Module" {
         Mock New-Module
         & $CommandUnderTest $Base64
 
-        Assert-MockCalled New-Module -ParameterFilter {
+        Should -Invoke New-Module -ModuleName ModuleBuilder -ParameterFilter {
             "$ScriptBlock" -eq $Plain
         }
     }
@@ -28,7 +29,7 @@ Describe "ImportBase64Module" {
     It "Calls Import-Module with the new module" {
         Mock Import-Module
         & $CommandUnderTest $Base64
-        Assert-MockCalled Import-Module -ParameterFilter {
+        Should -Invoke Import-Module -ModuleName ModuleBuilder -ParameterFilter {
             $ModuleInfo[0].Definition -eq $Plain
         }
     }

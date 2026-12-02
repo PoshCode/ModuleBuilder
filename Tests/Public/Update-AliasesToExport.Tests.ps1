@@ -245,9 +245,9 @@ Describe "Update-AliasesToExport" {
                 }
             } -Generator Update-AliasesToExport -Parameters @{ ModuleManifest = $ManifestPath }
 
-            Assert-MockCalled Write-Warning -ModuleName ModuleBuilder -Exactly 1 -Scope It
+            Should -Invoke Write-Warning -ModuleName ModuleBuilder -Exactly 1 -Scope It
             # It does not even try to update the metadata
-            Assert-MockCalled Update-Metadata -ModuleName ModuleBuilder -Exactly 0 -Scope It
+            Should -Invoke Update-Metadata -ModuleName ModuleBuilder -Exactly 0 -Scope It
             # It does not, in fact, update the AliasesToExport
             Get-Metadata -Path $ManifestPath -PropertyName AliasesToExport -ErrorAction Ignore | Should -BeNullOrEmpty
         }
