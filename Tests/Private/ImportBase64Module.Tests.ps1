@@ -1,7 +1,8 @@
 Describe "ImportBase64Module" {
     BeforeAll {
-        # Should -Invoke is the Should command, so a "Should:ModuleName" default would apply to
-        # every Should call in this file. The two Should -Invoke calls below pass -ModuleName instead.
+        # Should -Invoke is the Should command, so the old "Assert-MockCalled:ModuleName" key has
+        # no equivalent that applies only to the mock assertions. The two Should -Invoke calls
+        # below pass -ModuleName instead, which keeps the module scope at the call site.
         $PSDefaultParameterValues = @{
             "Mock:ModuleName" = "ModuleBuilder"
         }
