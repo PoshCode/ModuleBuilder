@@ -1,8 +1,10 @@
 Describe "ImportBase64Module" {
     BeforeAll {
+        # Should -Invoke is the Should command, so the old "Assert-MockCalled:ModuleName" key has
+        # no equivalent that applies only to the mock assertions. The two Should -Invoke calls
+        # below pass -ModuleName instead, which keeps the module scope at the call site.
         $PSDefaultParameterValues = @{
-            "Mock:ModuleName"              = "ModuleBuilder"
-            "Assert-MockCalled:ModuleName" = "ModuleBuilder"
+            "Mock:ModuleName" = "ModuleBuilder"
         }
 
         $Source = Convert-Path (Join-Path $PSScriptRoot ../Integration/Source1/Public/Set-Source.ps1)
@@ -20,7 +22,7 @@ Describe "ImportBase64Module" {
         Mock New-Module
         & $CommandUnderTest $Base64
 
-        Assert-MockCalled New-Module -ParameterFilter {
+        Should -Invoke New-Module -ModuleName ModuleBuilder -ParameterFilter {
             "$ScriptBlock" -eq $Plain
         }
     }
@@ -28,7 +30,7 @@ Describe "ImportBase64Module" {
     It "Calls Import-Module with the new module" {
         Mock Import-Module
         & $CommandUnderTest $Base64
-        Assert-MockCalled Import-Module -ParameterFilter {
+        Should -Invoke Import-Module -ModuleName ModuleBuilder -ParameterFilter {
             $ModuleInfo[0].Definition -eq $Plain
         }
     }
