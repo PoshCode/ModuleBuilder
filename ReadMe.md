@@ -144,3 +144,8 @@ Starting with this release, ModuleBuilder adds an empty line between the `#REGIO
 Starting with this release, ModuleBuilder will automatically export aliases from `New-Alias` and `Set-Alias` as well as the `[Alias()]` attributes on commands. This is (probably not) a breaking change, but because it can change the aliases exported by existing modules that use ModuleBuilder, I've bumped the major version number as a precaution (if you're reading this, mission accomplished).
 
 Additionally, the `Build-Module` command now _explicitly sorts_ the source files into alphabetical order, to ensure consistent behavior regardless of the native order of the underlying file system. This is technically also a breaking change, but it's unlikely to affect anyone except the people whose builds didn't work on non-Windows systems because of the previous behavior.
+
+## See also
+
+ModuleBuilder release hooks: [PowerShell Pro Obfuscator](https://www.pelock.com/products/powershell-pro-obfuscator) ([Web API](https://www.pelock.com/products/powershell-pro-obfuscator/api)) before `Publish-Module`.
+
